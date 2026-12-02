@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อ30222 Deepening Understanding: The Legend of Inao</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+        .thai-gold-gradient {
+            background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%);
+        }
+        .royal-purple-gradient {
+            background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 50%, #7c3aed 100%);
+        }
+        .sentence-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sentence-inline {
+            transition: all 0.2s ease;
+            border-radius: 0.375rem;
+            padding: 0.1rem 0.25rem;
+        }
+        .sentence-inline:hover {
+            background-color: #fef3c7;
+        }
+        .sentence-active {
+            background-color: #fde68a !important;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header Banner -->
+    <header class="royal-purple-gradient text-white shadow-xl relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-300/40 text-amber-200 px-3 py-1 rounded-full text-xs font-semibold mb-2">
+                        <i class="fas fa-book-open"></i> รายวิชา อ30222 การอ่านภาษาอังกฤษเชิงวิจารณ์ • ชั้น ม.4
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                        Unit 2: <span class="text-amber-300">Deepening Understanding</span>
+                    </h1>
+                    <p class="text-purple-100 text-sm sm:text-base mt-1">
+                        วรรณคดีเรื่อง <strong>"อิเหนา" (The Legend of Inao)</strong> • ครูผู้สอน: <span class="underline decoration-amber-400 font-semibold">ครูภิญญาพัชญ์ คบด่านกลาง</span>
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="openTeacherModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2 text-sm">
+                        <i class="fas fa-chalkboard-teacher"></i> ส่วนสำหรับครูผู้สอน
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-sm sticky top-0 z-30 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-2 sm:space-x-6 overflow-x-auto py-3">
+                <button onclick="switchTab('game')" id="tab-game" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 bg-purple-600 text-white shadow-md transition">
+                    <i class="fas fa-gamepad"></i> 1. เกมแข่งขันก่อนเรียน (Pre-Test Battle)
+                </button>
+                <button onclick="switchTab('story')" id="tab-story" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                    <i class="fas fa-scroll"></i> 2. เนื้อเรื่องอิเหนา & ฝึกออกเสียง
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                    <i class="fas fa-spell-check"></i> 3. คลังคำศัพท์ยาก & บริบท
+                </button>
+                <button onclick="switchTab('analysis')" id="tab-analysis" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                    <i class="fas fa-brain"></i> 4. วิเคราะห์ Plot, Theme & อุปมาอุปมัย
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ==================== TAB 1: PRE-LEARNING REAL-TIME GAME ==================== -->
+        <section id="section-game" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Left/Main: Game Arena -->
+                <div class="lg:col-span-2 bg-white rounded-3xl shadow-xl border border-purple-100 p-6 sm:p-8">
+                    <!-- Registration Step -->
+                    <div id="game-register" class="space-y-6">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Inao Critical Reading Challenge!</h2>
+                                <p class="text-sm text-slate-500">ลงทะเบียนเพื่อเข้าสู่การแข่งขันตอบคำถามก่อนเรียนแบบเรียลไทม์ (10 ข้อ)</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-3">
+                                <label class="block text-sm font-bold text-slate-700 mb-1">ชื่อ - นามสกุล (Full Name) <span class="text-rose-500">*</span></label>
+                                <input type="text" id="student-name" placeholder="เช่น นางสาวใจดี รักเรียน" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">ระดับชั้น (Class) <span class="text-rose-500">*</span></label>
+                                <select id="student-class" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 outline-none bg-white font-semibold">
+                                    <option value="ม.4/1">ม.4/1</option>
+                                    <option value="ม.4/2">ม.4/2</option>
+                                    <option value="ม.4/3">ม.4/3</option>
+                                    <option value="ม.4/4">ม.4/4</option>
+                                    <option value="ม.4/5">ม.4/5</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-bold text-slate-700 mb-1">เลขที่ (Student Number) <span class="text-rose-500">*</span></label>
+                                <input type="number" id="student-no" min="1" max="60" placeholder="เช่น 15" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div id="reg-error" class="hidden bg-rose-50 border border-rose-200 text-rose-600 px-4 py-3 rounded-xl text-sm font-medium">
+                            <i class="fas fa-exclamation-circle mr-1"></i> กรุณากรอกชื่อ-นามสกุล และเลขที่ให้ครบถ้วนก่อนเริ่มเกมค่ะ
+                        </div>
+
+                        <button onclick="startGame()" class="w-full py-4 rounded-2xl royal-purple-gradient hover:opacity-95 text-white font-extrabold text-lg shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fas fa-play-circle text-xl"></i> เริ่มแข่งขันทันที! (Start Game)
+                        </button>
+                    </div>
+
+                    <!-- Quiz Gameplay Step -->
+                    <div id="game-play" class="hidden space-y-6">
+                        <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <span id="player-badge" class="bg-purple-100 text-purple-800 px-3 py-1 rounded-lg text-xs font-bold"></span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="text-sm font-bold text-slate-600">
+                                    ข้อที่ <span id="q-current" class="text-purple-600 text-lg">1</span> / 10
+                                </div>
+                                <div class="bg-amber-100 text-amber-800 px-3 py-1 rounded-lg font-extrabold text-sm">
+                                    คะแนน: <span id="live-score">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div id="game-progress" class="bg-gradient-to-r from-purple-600 to-amber-500 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <span id="q-skill-tag" class="inline-block bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">Skill Tag</span>
+                            <h3 id="q-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">Question text...</h3>
+                            <div id="q-options" class="grid grid-cols-1 gap-3 pt-2">
+                                <!-- Options injected by JS -->
+                            </div>
+                        </div>
+
+                        <div id="q-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+                    </div>
+
+                    <!-- Game Result Summary Step -->
+                    <div id="game-result" class="hidden text-center space-y-6 py-4">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-amber-100 text-amber-500 flex items-center justify-center text-4xl shadow-inner">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">ยินดีด้วย! แข่งขันเสร็จสิ้นแล้ว</h2>
+                            <p id="result-student-info" class="text-slate-600 mt-1 font-medium"></p>
+                        </div>
+                        <div class="bg-gradient-to-r from-purple-50 to-amber-50 border border-purple-200 rounded-3xl p-6 max-w-md mx-auto">
+                            <p class="text-sm font-bold text-slate-500 uppercase tracking-wider">คะแนนรวมของคุณ (Total Score)</p>
+                            <div class="text-5xl font-black text-purple-700 my-2"><span id="final-score">0</span> <span class="text-2xl text-slate-400">/ 10</span></div>
+                            <p id="result-message" class="text-sm font-semibold text-amber-700 mt-2"></p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="switchTab('story')" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold shadow transition">
+                                <i class="fas fa-book-reader mr-1"></i> เข้าสู่บทเรียนเรื่องอิเหนา
+                            </button>
+                            <button onclick="resetGame()" class="px-6 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold transition">
+                                <i class="fas fa-redo mr-1"></i> เล่นอีกครั้ง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Real-time Live Scoreboard -->
+                <div class="bg-white rounded-3xl shadow-xl border border-amber-100 p-6 flex flex-col">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                            </span>
+                            <h3 class="font-extrabold text-slate-800 text-lg">Live Leaderboard</h3>
+                        </div>
+                        <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">เรียลไทม์</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">อันดับคะแนนนักเรียน ม.4/1 - ม.4/5 แบบสดๆ</p>
+                    
+                    <div id="live-leaderboard-list" class="flex-grow space-y-2.5 overflow-y-auto max-h-[420px] pr-1">
+                        <div class="text-center text-slate-400 py-8 text-sm">
+                            <i class="fas fa-spinner fa-spin text-xl mb-2"></i><br>กำลังเชื่อมต่อข้อมูลเรียลไทม์...
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: INAO STORY & AUDIO READER ==================== -->
+        <section id="section-story" class="hidden space-y-6">
+            
+            <!-- Story Illustration & Audio Controls Banner -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-amber-200">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Custom Thai Classical SVG Artwork -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-indigo-950 via-purple-900 to-amber-900 p-6 flex flex-col justify-center items-center text-white relative">
+                        <svg viewBox="0 0 400 280" class="w-full max-w-sm rounded-2xl shadow-2xl border-2 border-amber-400/50 bg-indigo-950/60">
+                            <defs>
+                                <radialGradient id="moonGlow" cx="50%" cy="35%" r="45%">
+                                    <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/>
+                                    <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.3"/>
+                                    <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#eab308"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Night Sky & Full Moon -->
+                            <rect width="400" height="280" fill="#1e1b4b"/>
+                            <circle cx="200" cy="95" r="95" fill="url(#moonGlow)"/>
+                            <circle cx="200" cy="95" r="38" fill="#fef3c7"/>
+                            <!-- Stars -->
+                            <circle cx="65" cy="45" r="2" fill="#fde047"/>
+                            <circle cx="330" cy="55" r="2.5" fill="#fde047"/>
+                            <circle cx="110" cy="30" r="1.5" fill="#ffffff"/>
+                            <circle cx="290" cy="35" r="1.5" fill="#ffffff"/>
+                            <!-- Thai Palace Spire Silhouette (ปราสาทราชวัง) -->
+                            <path d="M170 220 L185 150 L195 150 L200 115 L205 150 L215 150 L230 220 Z" fill="url(#goldGrad)" opacity="0.9"/>
+                            <path d="M120 220 L132 175 L140 155 L148 175 L160 220 Z" fill="#92400e"/>
+                            <path d="M240 220 L252 175 L260 155 L268 175 L280 220 Z" fill="#92400e"/>
+                            <!-- Left Silhouette: Prince Inao with Chada Crown & Kris Dagger -->
+                            <g transform="translate(85, 130)">
+                                <!-- Chada Crown -->
+                                <path d="M28 32 L35 0 L42 32 Z" fill="url(#goldGrad)"/>
+                                <circle cx="35" cy="38" r="11" fill="#f59e0b"/>
+                                <!-- Body -->
+                                <path d="M15 90 Q35 50 55 90 L60 130 L10 130 Z" fill="#4c1d95" stroke="#fbbf24" stroke-width="1.5"/>
+                                <!-- Kris Dagger -->
+                                <path d="M52 75 L78 58 L75 64 L54 80 Z" fill="#fde047"/>
+                            </g>
+                            <!-- Right Silhouette: Princess Butsaba -->
+                            <g transform="translate(245, 138)">
+                                <!-- Crown -->
+                                <path d="M24 26 L30 4 L36 26 Z" fill="url(#goldGrad)"/>
+                                <circle cx="30" cy="32" r="10" fill="#fbbf24"/>
+                                <!-- Body -->
+                                <path d="M14 82 Q30 45 46 82 L50 122 L10 122 Z" fill="#be185d" stroke="#fde047" stroke-width="1.5"/>
+                            </g>
+                            <!-- Foreground Lotus & Water -->
+                            <rect x="0" y="240" width="400" height="40" fill="#0f172a"/>
+                            <path d="M0 240 Q100 232 200 240 T400 240" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.5"/>
+                            <text x="200" y="265" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="bold" letter-spacing="1">INAO &amp; BUTSABA • ROYAL JAVA ROMANCE</text>
+                        </svg>
+                        <p class="text-xs text-amber-200 mt-3 text-center">ภาพประกอบ: อิเหนาและนางบุษบาใต้แสงจันทร์แห่งกรุงดาหา</p>
+                    </div>
+
+                    <!-- Story Header & Global Audio Player -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">One-Page Abridged Edition</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">Grade 10 (ม.4) Level</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                                The Legend of Inao: <span class="text-purple-700">Love, Pride, and Destiny</span>
+                            </h2>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                บทอ่านเรื่อง <strong>"อิเหนา"</strong> ฉบับย่อหนึ่งหน้ากระดาษ ออกแบบพิเศษสำหรับชั้น ม.4 โดยแทรก <strong>Definition Clues</strong>, <strong>Synonym/Antonym</strong>, <strong>Simile & Metaphor</strong> เพื่อให้ฝึกวิเคราะห์เชิงวิจารณ์ คลิกที่ปุ่มลำโพงหน้าแต่ละประโยคเพื่อฟังและฝึกออกเสียงตามได้ทันที
+                            </p>
+                        </div>
+
+                        <!-- Global Audio Control Bar -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button onclick="playAllSentences()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-2 text-sm transition">
+                                    <i class="fas fa-volume-up"></i> ฟังทั้งเรื่องต่อเนื่อง
+                                </button>
+                                <button onclick="stopSpeech()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm transition">
+                                    <i class="fas fa-stop"></i> หยุดเสียง
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
+                                <label for="speech-rate">ความเร็วเสียง:</label>
+                                <select id="speech-rate" class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 outline-none">
+                                    <option value="0.75">0.75x (ช้า - ฝึกตาม)</option>
+                                    <option value="0.9" selected>0.90x (ปานกลาง)</option>
+                                    <option value="1.0">1.00x (ปกติ)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Sentence-by-Sentence Reading Area -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap justify-between items-center border-b border-slate-100 pb-3 gap-2">
+                    <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-headphones-alt text-purple-600"></i> กดปุ่มลำโพงท้ายจุดฟูลสตอป (.) เพื่อฟังเสียงอ่านทีละประโยค
+                    </h3>
+                    <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                        <i class="fas fa-info-circle text-amber-500 mr-1"></i> มีคำแปลตัวเล็กกำกับใต้คำศัพท์ยาก (คำแปลทั้งเรื่องอยู่ในส่วนครูผู้สอน)
+                    </span>
+                </div>
+
+                <!-- Continuous One-Page Passage Layout -->
+                <div id="story-sentences-container" class="bg-amber-50/40 border border-amber-200/70 rounded-2xl p-6 sm:p-8 text-slate-900 text-base sm:text-lg leading-[2.3] text-justify shadow-inner">
+                    <!-- Continuous story sentences with speaker icons after full stops injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: VOCABULARY & CONTEXT CLUES ==================== -->
+        <section id="section-vocab" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-extrabold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-book text-amber-500"></i> คลังคำศัพท์ยากระดับ ม.4 & การเดาความหมายจากบริบท
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        กดปุ่ม <span class="inline-flex items-center px-2 py-0.5 rounded bg-purple-100 text-purple-700 font-bold text-xs"><i class="fas fa-volume-up mr-1"></i> ฟังเสียง</span> เพื่อฝึกออกเสียงคำศัพท์ พร้อมศึกษา <strong>Definition (คำจำกัดความ)</strong>, <strong>Synonyms (คำพ้องความหมาย)</strong>, <strong>Antonyms (คำตรงข้าม)</strong> และ <strong>ประโยคตัวอย่างจากเรื่องอิเหนา</strong>
+                    </p>
+                </div>
+
+                <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Vocab cards injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: LITERARY ANALYSIS (PLOT, THEME, FIGURATIVE) ==================== -->
+        <section id="section-analysis" class="hidden space-y-6">
+            
+            <!-- 1. Figurative Language: Simile & Metaphor -->
+            <div class="bg-white rounded-3xl shadow-xl border border-purple-100 p-6 sm:p-8">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-purple-900 mb-4 flex items-center gap-2">
+                    <i class="fas fa-feather-alt text-amber-500"></i> 1. ภาษาภาพพจน์และอุปมาอุปมัย (Simile & Metaphor)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Simile Card -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-amber-500 text-white text-xs font-extrabold px-3 py-1 rounded-full">SIMILE (อุปมา: เปรียบว่าเหมือน)</span>
+                            <button onclick="speakText('Her radiant beauty shone like the full moon over the Kingdom of Daha.')" class="text-amber-700 hover:text-amber-900 bg-white px-3 py-1 rounded-lg shadow-sm text-xs font-bold">
+                                <i class="fas fa-volume-up"></i> ฟังประโยค
+                            </button>
+                        </div>
+                        <blockquote class="text-slate-800 font-bold italic text-base border-l-4 border-amber-500 pl-3">
+                            "Her radiant beauty shone <span class="underline decoration-amber-500 decoration-2">like</span> the full moon over the Kingdom of Daha."
+                        </blockquote>
+                        <p class="text-sm text-slate-600">
+                            <strong>การวิเคราะห์:</strong> ใช้คำเชื่อม <strong>"like"</strong> เปรียบเทียบความงดงามอันเจิดจรัสของนางบุษบากับ "พระจันทร์เต็มดวง" เหนือกรุงดาหา (ความหมายแฝง: งดงามโดดเด่นและบริสุทธิ์เหนือหญิงใด)
+                        </p>
+                    </div>
+
+                    <!-- Metaphor Card -->
+                    <div class="bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-purple-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">METAPHOR (อุปลักษณ์: เปรียบว่าเป็น)</span>
+                            <button onclick="speakText('However, his stubborn pride was a blinding storm that shattered their sacred engagement.')" class="text-purple-700 hover:text-purple-900 bg-white px-3 py-1 rounded-lg shadow-sm text-xs font-bold">
+                                <i class="fas fa-volume-up"></i> ฟังประโยค
+                            </button>
+                        </div>
+                        <blockquote class="text-slate-800 font-bold italic text-base border-l-4 border-purple-600 pl-3">
+                            "However, his stubborn pride <span class="underline decoration-purple-600 decoration-2">was a blinding storm</span> that shattered their sacred engagement."
+                        </blockquote>
+                        <p class="text-sm text-slate-600">
+                            <strong>การวิเคราะห์:</strong> เปรียบเทียบ "ทิฐิความหยิ่งทะนงของอิเหนา" ว่าเป็น <strong>"พายุที่ทำให้มืดบอด"</strong> โดยไม่ใช้คำว่า like/as (ความหมายแฝง: ความดื้อรั้นทำให้ขาดสติและทำลายความรักอันดีงาม)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Story Elements: Plot Diagram & Theme -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Plot Structure -->
+                <div class="lg:col-span-2 bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 space-y-4">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-project-diagram text-purple-600"></i> 2. โครงเรื่อง (Plot Structure)
+                    </h2>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-slate-50 border-l-4 border-blue-500">
+                            <h4 class="font-extrabold text-blue-800 text-sm">1. Exposition (ปูเรื่อง)</h4>
+                            <p class="text-sm text-slate-700 mt-1">Prince Inao of Kuripan is betrothed (หมั้นหมาย) to Princess Butsaba of Daha since childhood.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border-l-4 border-amber-500">
+                            <h4 class="font-extrabold text-amber-800 text-sm">2. Rising Action (ปมขัดแย้งทวีความรุนแรง)</h4>
+                            <p class="text-sm text-slate-700 mt-1">Inao falls in love with Chintara and recklessly cancels his wedding with Butsaba. King Thao Daha angrily promises Butsaba to the first suitor who asks.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50 border-l-4 border-rose-600">
+                            <h4 class="font-extrabold text-rose-800 text-sm">3. Climax (จุดสูงสุดของเรื่อง)</h4>
+                            <p class="text-sm text-slate-700 mt-1">When Inao finally meets Butsaba, he is overwhelmed by her unmatched grace and deeply regrets his foolish decision.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border-l-4 border-purple-500">
+                            <h4 class="font-extrabold text-purple-800 text-sm">4. Falling Action (คลี่คลายปม)</h4>
+                            <p class="text-sm text-slate-700 mt-1">Inao disguises himself as a forest bandit named "Mispah" and orchestrates a plan to win Butsaba back, facing trials from the gods.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border-l-4 border-emerald-600">
+                            <h4 class="font-extrabold text-emerald-800 text-sm">5. Resolution (บทสรุป)</h4>
+                            <p class="text-sm text-slate-700 mt-1">After proving his true devotion and humility, Inao and Butsaba are finally reunited and bring peace to the four kingdoms.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theme & Central Concepts -->
+                <div class="bg-gradient-to-b from-purple-900 to-indigo-950 text-white rounded-3xl shadow-xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-amber-400/20 text-amber-300 px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fas fa-lightbulb"></i> 3. แก่นเรื่องและแนวคิดสำคัญ
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-white">Theme & Moral Concepts</h2>
+                        
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                            <h4 class="font-bold text-amber-300 text-base">1. The Consequence of Blind Pride (ผลของการยึดมั่นถือมั่นและทิฐิ)</h4>
+                            <p class="text-xs text-purple-100 mt-1 leading-relaxed">
+                                การตัดสินใจด้วยอารมณ์และความหยิ่งทะนงโดยไม่ไตร่ตรอง นำมาซึ่งความสูญเสียและความยากลำบากในภายหลัง
+                            </p>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                            <h4 class="font-bold text-amber-300 text-base">2. True Love Requires Perseverance (รักแท้ต้องพิสูจน์ด้วยการกระทำ)</h4>
+                            <p class="text-xs text-purple-100 mt-1 leading-relaxed">
+                                เมื่อทำผิดพลาด การยอมรับผิดและอดทนฝ่าฟันอุปสรรคเพื่อแก้ไขคือหัวใจสำคัญของการเติบโต
+                            </p>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                            <h4 class="font-bold text-amber-300 text-base">3. Cultural Harmony (คุณค่าทางวรรณศิลป์และวัฒนธรรม)</h4>
+                            <p class="text-xs text-purple-100 mt-1 leading-relaxed">
+                                สะท้อนค่านิยมการรักษาคำสัตย์ (Integrity) และเกียรติยศของกษัตริย์ในวรรณคดีชวา-ไทย
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/15 pt-4 text-xs text-purple-200">
+                        <p>รายวิชา อ30222 การอ่านภาษาอังกฤษเชิงวิจารณ์</p>
+                        <p class="font-bold text-amber-300">ครูภิญญาพัชญ์ คบด่านกลาง</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div>
+                <p class="text-white font-bold">รายวิชา อ30222 การอ่านภาษาอังกฤษเชิงวิจารณ์ (หน่วยที่ 2: Deepening Understanding)</p>
+                <p>ออกแบบสื่อการสอนโดย: <span class="text-amber-400 font-semibold">ครูภิญญาพัชญ์ คบด่านกลาง</span></p>
+            </div>
+            <div class="text-right">
+                <p>ระดับชั้นมัธยมศึกษาปีที่ 4 (ห้อง 4/1 - 4/5)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TEACHER DASHBOARD MODAL (PIN: 198020) ==================== -->
+    <div id="teacher-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="royal-purple-gradient text-white px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-user-shield text-amber-300 text-xl"></i>
+                    <h3 class="font-extrabold text-lg">ระบบจัดการและสรุปคะแนนสำหรับครูผู้สอน</h3>
+                </div>
+                <button onclick="closeTeacherModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+
+            <!-- PIN Lock Screen -->
+            <div id="teacher-pin-screen" class="p-8 text-center space-y-4">
+                <div class="w-16 h-16 mx-auto bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-3xl">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h4 class="text-xl font-extrabold text-slate-800">กรุณากรอกรหัสผ่านครูผู้สอน</h4>
+                <p class="text-sm text-slate-500">เฉพาะ ครูภิญญาพัชญ์ คบด่านกลาง เท่านั้น</p>
+                <div class="max-w-xs mx-auto space-y-3">
+                    <input type="password" id="teacher-pin-input" maxlength="6" placeholder="••••••" class="w-full text-center text-2xl tracking-widest font-bold px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-purple-600 outline-none">
+                    <p id="pin-error" class="hidden text-rose-600 text-xs font-bold">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+                    <button onclick="verifyTeacherPin()" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow transition">
+                        ยืนยันรหัสผ่าน (Unlock)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Unlocked Teacher Score Dashboard -->
+            <div id="teacher-dashboard-content" class="hidden p-6 overflow-y-auto space-y-6 flex-grow">
+                
+                <!-- Teacher Sub-tabs: Scores vs Story Translation -->
+                <div class="flex gap-2 border-b border-slate-200 pb-3">
+                    <button onclick="switchTeacherSubTab('scores')" id="t-tab-scores" class="px-4 py-2 rounded-xl font-bold text-sm bg-purple-600 text-white shadow">
+                        <i class="fas fa-list-ol mr-1"></i> ตารางคะแนนนักเรียน
+                    </button>
+                    <button onclick="switchTeacherSubTab('translation')" id="t-tab-translation" class="px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <i class="fas fa-language mr-1"></i> เฉลยคำแปลเนื้อเรื่องอิเหนา (รายประโยค)
+                    </button>
+                </div>
+
+                <!-- Sub-panel 1: Student Scores -->
+                <div id="teacher-panel-scores" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-sm font-bold text-slate-700">กรองตามห้องเรียน:</span>
+                            <select id="filter-class" onchange="renderTeacherTable()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white">
+                                <option value="ALL">ทุกห้อง (ม.4/1 - ม.4/5)</option>
+                                <option value="ม.4/1">ม.4/1</option>
+                                <option value="ม.4/2">ม.4/2</option>
+                                <option value="ม.4/3">ม.4/3</option>
+                                <option value="ม.4/4">ม.4/4</option>
+                                <option value="ม.4/5">ม.4/5</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold bg-purple-100 text-purple-800 px-3 py-1.5 rounded-lg">
+                                จำนวนผู้ส่งคะแนน: <span id="total-submissions">0</span> คน
+                            </span>
+                            <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow flex items-center gap-1">
+                                <i class="fas fa-file-excel"></i> ดาวน์โหลด CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold border-b border-slate-200">
+                                    <th class="py-3 px-4">ห้อง</th>
+                                    <th class="py-3 px-4">เลขที่</th>
+                                    <th class="py-3 px-4">ชื่อ - นามสกุล</th>
+                                    <th class="py-3 px-4 text-center">คะแนน (เต็ม 10)</th>
+                                    <th class="py-3 px-4">เวลาที่ส่ง</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-score-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sub-panel 2: Teacher Full Story Translation & Literary Guide -->
+                <div id="teacher-panel-translation" class="hidden space-y-3">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-900">
+                        <i class="fas fa-chalkboard-teacher mr-1"></i> <strong>คู่มือครูผู้สอน:</strong> คำแปลภาษาไทยฉบับเต็มเรียงตามประโยค พร้อมระบุเทคนิคการอ่านเชิงวิจารณ์ในแต่ละประโยค
+                    </div>
+                    <div id="teacher-translation-list" class="space-y-3">
+                        <!-- Teacher translation cards injected by JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. Firebase Configuration & Initialization
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'inao-critical-reading-u2';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let allScores = [];
+
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            subscribeToScores();
+                        }
+                    });
+                } else {
+                    // Fallback demo data if offline/no firebase config
+                    allScores = [
+                        { name: "ตัวอย่าง: กิตติพงศ์ ใจกล้า", studentClass: "ม.4/1", studentNo: 5, score: 9, timestamp: "เมื่อสักครู่" },
+                        { name: "ตัวอย่าง: ณัฐวดี ศรีสุข", studentClass: "ม.4/2", studentNo: 12, score: 10, timestamp: "เมื่อสักครู่" }
+                    ];
+                    renderLiveLeaderboard();
+                }
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                renderLiveLeaderboard();
+            }
+        }
+
+        function subscribeToScores() {
+            if (!db || !currentUser) return;
+            // Rule 1: Strict public path
+            const scoresRef = collection(db, 'artifacts', appId, 'public', 'data', 'inao_pretest_scores');
+            
+            // Rule 2: Simple collection query, sort in JS memory
+            onSnapshot(scoresRef, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach((docSnap) => {
+                    const d = docSnap.data();
+                    fetched.push({
+                        id: docSnap.id,
+                        name: d.name || "ไม่ระบุชื่อ",
+                        studentClass: d.studentClass || "ม.4/1",
+                        studentNo: Number(d.studentNo) || 0,
+                        score: Number(d.score) || 0,
+                        createdAt: d.createdAt ? d.createdAt.toMillis() : Date.now(),
+                        timestamp: d.timestampText || "เรียลไทม์"
+                    });
+                });
+                allScores = fetched;
+                renderLiveLeaderboard();
+                renderTeacherTable();
+            }, (error) => {
+                console.error("Firestore snapshot error:", error);
+            });
+        }
+
+        window.saveScoreToCloud = async function(studentData) {
+            const nowStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + " น.";
+            const record = {
+                ...studentData,
+                timestampText: nowStr,
+                createdAt: Date.now()
+            };
+
+            if (db && currentUser) {
+                try {
+                    const scoresRef = collection(db, 'artifacts', appId, 'public', 'data', 'inao_pretest_scores');
+                    await addDoc(scoresRef, {
+                        name: record.name,
+                        studentClass: record.studentClass,
+                        studentNo: record.studentNo,
+                        score: record.score,
+                        timestampText: nowStr,
+                        createdAt: serverTimestamp(),
+                        uid: currentUser.uid
+                    });
+                } catch (e) {
+                    console.error("Error saving score:", e);
+                    allScores.push(record);
+                    renderLiveLeaderboard();
+                }
+            } else {
+                allScores.push(record);
+                renderLiveLeaderboard();
+                renderTeacherTable();
+            }
+        };
+
+        window.getAllScores = () => allScores;
+        initFirebase();
+    </script>
+
+    <!-- ==================== EDUCATIONAL CONTENT & UI INTERACTION SCRIPT ==================== -->
+    <script>
+        // -------------------- DATA: INAO STORY (ONE-PAGE ABRIDGED WITH INLINE HARD VOCAB GLOSSES) --------------------
+        const storySentences = [
+            {
+                en: "In the ancient land of Java, Prince Inao of Kuripan was renowned for his unmatched martial skills and noble heritage.",
+                enHtml: `In the ancient land of Java, Prince Inao of Kuripan was <ruby class="font-bold text-purple-800">renowned<rt class="text-[11px] font-medium text-amber-700">มีชื่อเสียง</rt></ruby> for his unmatched <ruby class="font-bold text-purple-800">martial<rt class="text-[11px] font-medium text-amber-700">การรบ</rt></ruby> skills and noble <ruby class="font-bold text-purple-800">heritage<rt class="text-[11px] font-medium text-amber-700">ชาติตระกูล</rt></ruby>.`,
+                th: "ในดินแดนชวาโบราณ เจ้าชายอิเหนาแห่งกรุงกุเรปันทรงมีชื่อเสียงเลื่องลือในด้านฝีมือการรบที่ไร้ผู้เทียมทานและชาติตระกูลอันสูงส่ง",
+                tag: "Exposition",
+                paragraphBreak: false
+            },
+            {
+                en: "Since childhood, he had been betrothed—meaning formally engaged to be married—to Princess Butsaba of Daha.",
+                enHtml: `Since childhood, he had been <ruby class="font-bold text-purple-800">betrothed<rt class="text-[11px] font-medium text-amber-700">หมั้นหมาย</rt></ruby>—meaning formally engaged to be married—to Princess Butsaba of Daha.`,
+                th: "ตั้งแต่ทรงพระเยาว์ พระองค์ทรงถูกหมั้นหมาย (betrothed - หมายถึง การทำสัญญาหมั้นเพื่อสมรสอย่างเป็นทางการ) กับเจ้าหญิงบุษบาแห่งกรุงดาหา",
+                tag: "Definition Clue",
+                paragraphBreak: false
+            },
+            {
+                en: "Her radiant beauty shone like the full moon over the Kingdom of Daha, captivating everyone who beheld her.",
+                enHtml: `Her <ruby class="font-bold text-purple-800">radiant<rt class="text-[11px] font-medium text-amber-700">เจิดจรัส</rt></ruby> beauty shone like the full moon over the Kingdom of Daha, <ruby class="font-bold text-purple-800">captivating<rt class="text-[11px] font-medium text-amber-700">สะกดสายตา</rt></ruby> everyone who <ruby class="font-bold text-purple-800">beheld<rt class="text-[11px] font-medium text-amber-700">พบเห็น</rt></ruby> her.`,
+                th: "ความงดงามอันเจิดจรัสของนางส่องประกายดุจพระจันทร์เต็มดวงเหนือกรุงดาหา สะกดสายตาทุกผู้คนที่ได้พบเห็น",
+                tag: "Simile (อุปมา)",
+                paragraphBreak: true
+            },
+            {
+                en: "However, his stubborn pride was a blinding storm that shattered their sacred engagement.",
+                enHtml: `However, his stubborn pride was a blinding storm that <ruby class="font-bold text-purple-800">shattered<rt class="text-[11px] font-medium text-amber-700">ทำลาย</rt></ruby> their <ruby class="font-bold text-purple-800">sacred<rt class="text-[11px] font-medium text-amber-700">ศักดิ์สิทธิ์</rt></ruby> engagement.`,
+                th: "ทว่า ทิฐิความหยิ่งทะนงของอิเหนาเปรียบเสมือนพายุที่ทำให้มืดบอด ซึ่งทำลายพันธสัญญาหมั้นอันศักดิ์สิทธิ์ของทั้งสองลง",
+                tag: "Metaphor (อุปลักษณ์)",
+                paragraphBreak: false
+            },
+            {
+                en: "Infatuated with another maiden named Chintara, Inao behaved recklessly, acting without care for the consequences of his actions.",
+                enHtml: `<ruby class="font-bold text-purple-800">Infatuated<rt class="text-[11px] font-medium text-amber-700">หลงใหล</rt></ruby> with another maiden named Chintara, Inao behaved <ruby class="font-bold text-purple-800">recklessly<rt class="text-[11px] font-medium text-amber-700">อย่างบุ่มบ่าม</rt></ruby>, acting without care for the <ruby class="font-bold text-purple-800">consequences<rt class="text-[11px] font-medium text-amber-700">ผลที่ตามมา</rt></ruby> of his actions.`,
+                th: "ด้วยความหลงใหลในหญิงสาวอีกนางหนึ่งนามว่าจินตะหรา อิเหนาจึงประพฤติตนอย่างบุ่มบ่ามขาดสติ (recklessly - การกระทำโดยไม่คำนึงถึงผลที่จะตามมา)",
+                tag: "Definition Clue",
+                paragraphBreak: false
+            },
+            {
+                en: "Unlike his benevolent and kind-hearted father, Inao remained arrogant and cruel toward the royal decree.",
+                enHtml: `Unlike his <ruby class="font-bold text-purple-800">benevolent<rt class="text-[11px] font-medium text-amber-700">เมตตากรุณา</rt></ruby> and kind-hearted father, Inao remained <ruby class="font-bold text-purple-800">arrogant<rt class="text-[11px] font-medium text-amber-700">หยิ่งผยอง</rt></ruby> and cruel toward the royal <ruby class="font-bold text-purple-800">decree<rt class="text-[11px] font-medium text-amber-700">ราชโองการ</rt></ruby>.`,
+                th: "ซึ่งแตกต่างจากพระบิดาผู้เปี่ยมด้วยความเมตตากรุณา (benevolent) อิเหนากลับยังคงหยิ่งผยองและโหดร้าย (arrogant and cruel) ต่อราชโองการ",
+                tag: "Antonym Clue",
+                paragraphBreak: false
+            },
+            {
+                en: "Humiliated by this rejection, King Thao Daha vowed to marry Butsaba to the very first suitor who asked for her hand.",
+                enHtml: `<ruby class="font-bold text-purple-800">Humiliated<rt class="text-[11px] font-medium text-amber-700">อัปยศอดสู</rt></ruby> by this rejection, King Thao Daha <ruby class="font-bold text-purple-800">vowed<rt class="text-[11px] font-medium text-amber-700">ลั่นวาจา</rt></ruby> to marry Butsaba to the very first <ruby class="font-bold text-purple-800">suitor<rt class="text-[11px] font-medium text-amber-700">ผู้มาสู่ขอ</rt></ruby> who asked for her hand.`,
+                th: "ท้าวดาหาทรงอัปยศอดสูจากการถูกปฏิเสธ จึงทรงลั่นวาจาว่าจะยกนางบุษบาให้แก่ชายคนแรกที่มาสู่ขอ",
+                tag: "Rising Action",
+                paragraphBreak: true
+            },
+            {
+                en: "When Inao finally met Butsaba, he was struck with profound remorse, feeling a deep sorrow and regret for his foolishness.",
+                enHtml: `When Inao finally met Butsaba, he was struck with <ruby class="font-bold text-purple-800">profound<rt class="text-[11px] font-medium text-amber-700">อย่างสุดซึ้ง</rt></ruby> <ruby class="font-bold text-purple-800">remorse<rt class="text-[11px] font-medium text-amber-700">ความสำนึกผิด</rt></ruby>, feeling a deep sorrow and regret for his foolishness.`,
+                th: "ครั้นเมื่ออิเหนาได้พบกับนางบุษบาในที่สุด พระองค์ก็ทรงจมอยู่กับความสำนึกผิดอย่างสุดซึ้ง (remorse - ความรู้สึกเสียใจและสำนึกผิดอย่างรุนแรง) ต่อความเขลาของตน",
+                tag: "Climax & Synonym",
+                paragraphBreak: false
+            },
+            {
+                en: "To win her back, the prince disguised himself as a forest bandit, enduring countless trials to prove his sincere devotion.",
+                enHtml: `To win her back, the prince <ruby class="font-bold text-purple-800">disguised<rt class="text-[11px] font-medium text-amber-700">ปลอมตัว</rt></ruby> himself as a forest <ruby class="font-bold text-purple-800">bandit<rt class="text-[11px] font-medium text-amber-700">โจรป่า</rt></ruby>, <ruby class="font-bold text-purple-800">enduring<rt class="text-[11px] font-medium text-amber-700">อดทนฝ่าฟัน</rt></ruby> countless trials to prove his sincere <ruby class="font-bold text-purple-800">devotion<rt class="text-[11px] font-medium text-amber-700">ความรักภักดี</rt></ruby>.`,
+                th: "เพื่อชิงหัวใจนางกลับคืนมา เจ้าชายทรงปลอมพระองค์เป็นโจรป่า ทรงอดทนฝ่าฟันบททดสอบนับไม่ถ้วนเพื่อพิสูจน์ความรักอันบริสุทธิ์ใจ",
+                tag: "Falling Action",
+                paragraphBreak: false
+            },
+            {
+                en: "Ultimately, true love conquered blind pride, bringing harmony and reconciliation back to the four royal kingdoms.",
+                enHtml: `Ultimately, true love <ruby class="font-bold text-purple-800">conquered<rt class="text-[11px] font-medium text-amber-700">เอาชนะ</rt></ruby> blind pride, bringing <ruby class="font-bold text-purple-800">harmony<rt class="text-[11px] font-medium text-amber-700">ความปรองดอง</rt></ruby> and <ruby class="font-bold text-purple-800">reconciliation<rt class="text-[11px] font-medium text-amber-700">การคืนดี</rt></ruby> back to the four royal kingdoms.`,
+                th: "ท้ายที่สุด รักแท้ก็เอาชนะทิฐิความมืดบอด นำพาความปรองดองและความสมานฉันท์กลับคืนสู่สี่นครหลวงอีกครั้ง",
+                tag: "Resolution & Theme",
+                paragraphBreak: false
+            }
+        ];
+
+        // -------------------- DATA: GRADE 10 VOCABULARY & CONTEXT CLUES --------------------
+        const vocabList = [
+            {
+                word: "Betrothed",
+                phonetic: "/bɪˈtrəʊðd/ (adj./v.)",
+                meaningTh: "หมั้นหมาย",
+                clueType: "Definition Clue (คำจำกัดความ)",
+                synonym: "Engaged, Pledged",
+                antonym: "Unattached, Divorced",
+                example: "Since childhood, Inao had been betrothed—meaning formally engaged to be married—to Princess Butsaba."
+            },
+            {
+                word: "Recklessly",
+                phonetic: "/ˈrek.ləs.li/ (adv.)",
+                meaningTh: "อย่างบุ่มบ่าม, อย่างประมาทขาดสติ",
+                clueType: "Definition Clue (คำจำกัดความ)",
+                synonym: "Carelessly, Rashly, Hastily",
+                antonym: "Cautiously, Carefully, Prudently",
+                example: "Inao behaved recklessly, acting without care for the consequences of his actions."
+            },
+            {
+                word: "Benevolent",
+                phonetic: "/bəˈnev.əl.ənt/ (adj.)",
+                meaningTh: "ใจบุญ, เปี่ยมด้วยความเมตตากรุณา",
+                clueType: "Antonym Clue (คำตรงข้าม)",
+                synonym: "Kind-hearted, Compassionate, Generous",
+                antonym: "Cruel, Malevolent, Ruthless",
+                example: "Unlike his benevolent and kind-hearted father, Inao remained arrogant and cruel."
+            },
+            {
+                word: "Remorse",
+                phonetic: "/rɪˈmɔːs/ (n.)",
+                meaningTh: "ความสำนึกผิดอย่างลึกซึ้ง",
+                clueType: "Synonym & Restatement Clue",
+                synonym: "Regret, Guilt, Sorrow, Repentance",
+                antonym: "Indifference, Satisfaction, Pride",
+                example: "He was struck with profound remorse, feeling a deep sorrow and regret for his foolishness."
+            },
+            {
+                word: "Shattered",
+                phonetic: "/ˈʃæt.əd/ (v.)",
+                meaningTh: "พังทลาย, แตกสลาย",
+                clueType: "Metaphor Context",
+                synonym: "Destroyed, Crushed, Ruined",
+                antonym: "Mended, Restored, United",
+                example: "His stubborn pride was a blinding storm that shattered their sacred engagement."
+            },
+            {
+                word: "Reconciliation",
+                phonetic: "/ˌrek.ənˌsɪl.iˈeɪ.ʃən/ (n.)",
+                meaningTh: "การคืนดี, ความปรองดองสมานฉันท์",
+                clueType: "Synonym Clue (คำพ้องความหมาย)",
+                synonym: "Harmony, Reunion, Peace",
+                antonym: "Conflict, Estrangement, Hostility",
+                example: "True love conquered blind pride, bringing harmony and reconciliation back to the kingdoms."
+            }
+        ];
+
+        // -------------------- DATA: 10 PRE-LEARNING GAME QUESTIONS --------------------
+        const quizQuestions = [
+            {
+                skill: "1. Guessing Meaning (Definition Clue)",
+                question: "In the sentence: 'Prince Inao had been betrothed—meaning formally engaged to be married—to Butsaba.' What does 'betrothed' mean?",
+                options: [
+                    "A. Separated from family",
+                    "B. Engaged to be married",
+                    "C. Sent to a battlefield",
+                    "D. Punished by the king"
+                ],
+                answer: 1,
+                explanation: "คำว่า 'meaning formally engaged to be married' เป็น Definition Clue ที่บอกความหมายตรงตัวว่า 'หมั้นหมาย'"
+            },
+            {
+                skill: "2. Guessing Meaning (Antonym Clue)",
+                question: "'Unlike his benevolent and kind-hearted father, Inao remained cruel.' Which word is an ANTONYM of 'benevolent'?",
+                options: [
+                    "A. Kind-hearted",
+                    "B. Generous",
+                    "C. Cruel",
+                    "D. Noble"
+                ],
+                answer: 2,
+                explanation: "คำว่า 'Unlike' แสดงความขัดแย้ง ดังนั้นคำตรงข้าม (Antonym) ของ benevolent (ใจดี) คือ cruel (โหดร้าย)"
+            },
+            {
+                skill: "3. Figurative Language (Simile)",
+                question: "'Her radiant beauty shone like the full moon over Daha.' Why is this sentence a SIMILE?",
+                options: [
+                    "A. It compares beauty to the moon using 'like'.",
+                    "B. It gives human feelings to the moon.",
+                    "C. It states that Butsaba literally became the moon.",
+                    "D. It describes the weather in Java."
+                ],
+                answer: 0,
+                explanation: "Simile (อุปมา) คือการเปรียบเทียบสิ่งสองสิ่งโดยใช้คำเชื่อม 'like' หรือ 'as'"
+            },
+            {
+                skill: "4. Figurative Language (Metaphor)",
+                question: "'His stubborn pride was a blinding storm.' What does the METAPHOR 'a blinding storm' imply?",
+                options: [
+                    "A. The weather was rainy during the wedding.",
+                    "B. Inao's arrogance prevented him from thinking clearly.",
+                    "C. Inao had magical powers over the wind.",
+                    "D. Butsaba was afraid of thunder."
+                ],
+                answer: 1,
+                explanation: "Metaphor เปรียบทิฐิเป็นพายุที่ทำให้มืดบอด สื่อความหมายแฝงว่าความหยิ่งทะนงทำให้ขาดสติในการตัดสินใจ"
+            },
+            {
+                skill: "5. Guessing Meaning (Synonym Clue)",
+                question: "'He was struck with profound remorse, feeling a deep sorrow and regret.' Which words are SYNONYMS for 'remorse'?",
+                options: [
+                    "A. Pride and joy",
+                    "B. Sorrow and regret",
+                    "C. Anger and hatred",
+                    "D. Peace and harmony"
+                ],
+                answer: 1,
+                explanation: "วลี 'feeling a deep sorrow and regret' ขยายความหมายคำพ้อง (Synonym) ของ remorse (ความสำนึกผิดเสียใจ)"
+            },
+            {
+                skill: "6. Reference (Pronoun Reference)",
+                question: "'King Thao Daha vowed to marry Butsaba to the first suitor who asked for her hand.' What does 'her' refer to?",
+                options: [
+                    "A. Chintara",
+                    "B. Kuripan",
+                    "C. Butsaba",
+                    "D. Java"
+                ],
+                answer: 2,
+                explanation: "สรรพนาม 'her' อ้างอิงถึง Princess Butsaba ที่กล่าวถึงก่อนหน้าในประโยค"
+            },
+            {
+                skill: "7. Story Elements (Plot Structure)",
+                question: "Which event represents the CLIMAX (จุดสูงสุดของเรื่อง) in this abridged story of Inao?",
+                options: [
+                    "A. Inao is born in the Kingdom of Kuripan.",
+                    "B. Inao meets Butsaba, sees her true beauty, and deeply regrets canceling the engagement.",
+                    "C. The four kingdoms celebrate peace.",
+                    "D. Inao disguises himself as a forest bandit."
+                ],
+                answer: 1,
+                explanation: "Climax คือจุดเปลี่ยนทางอารมณ์ที่สำคัญที่สุด เมื่ออิเหนาได้พบหน้าบุษบาและตระหนักถึงความผิดพลาดของตนเอง"
+            },
+            {
+                skill: "8. Vocabulary (Antonym)",
+                question: "Inao acted 'recklessly' when he broke the engagement. What is the best ANTONYM for 'recklessly'?",
+                options: [
+                    "A. Carelessly",
+                    "B. Cautiously",
+                    "C. Foolishly",
+                    "D. Quickly"
+                ],
+                answer: 1,
+                explanation: "Recklessly แปลว่า อย่างบุ่มบ่ามขาดสติ ตรงข้ามกับ Cautiously (อย่างรอบคอบระมัดระวัง)"
+            },
+            {
+                skill: "9. Story Elements (Theme)",
+                question: "What is the central THEME (แก่นเรื่อง) of 'The Legend of Inao'?",
+                options: [
+                    "A. Money can buy royal power.",
+                    "B. Blind pride leads to regret, while true love requires humility and perseverance.",
+                    "C. Disguises are always dangerous.",
+                    "D. Kings should never arrange marriages."
+                ],
+                answer: 1,
+                explanation: "แก่นเรื่องหลักคือผลเสียของทิฐิความหยิ่งทะนง และการพิสูจน์รักแท้ด้วยความอ่อนน้อมและความพยายาม"
+            },
+            {
+                skill: "10. Critical Reading (Vocabulary in Context)",
+                question: "'True love brought harmony and reconciliation back to the kingdoms.' What does 'reconciliation' mean?",
+                options: [
+                    "A. Restoring friendly relations and peace",
+                    "B. Declaring a new war",
+                    "C. Building a larger palace",
+                    "D. Canceling a royal ceremony"
+                ],
+                answer: 0,
+                explanation: "คำว่า harmony (ความปรองดอง) ช่วยใบ้บริบทว่า reconciliation หมายถึง การคืนดีและสร้างสันติภาพร่วมกัน"
+            }
+        ];
+
+        // -------------------- SPEECH SYNTHESIS (TTS) --------------------
+        let isPlayingAll = false;
+
+        function speakText(text, cardId = null, onEndCallback = null) {
+            if (!('speechSynthesis' in window)) {
+                return;
+            }
+            window.speechSynthesis.cancel();
+            
+            // Highlight active sentence span
+            document.querySelectorAll('.sentence-inline').forEach(el => el.classList.remove('sentence-active'));
+            if (cardId) {
+                const activeEl = document.getElementById(cardId);
+                if (activeEl) activeEl.classList.add('sentence-active');
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            const rateSelect = document.getElementById('speech-rate');
+            utterance.rate = rateSelect ? parseFloat(rateSelect.value) : 0.9;
+            utterance.pitch = 1.0;
+
+            utterance.onend = () => {
+                if (cardId) {
+                    const activeEl = document.getElementById(cardId);
+                    if (activeEl) activeEl.classList.remove('sentence-active');
+                }
+                if (onEndCallback) onEndCallback();
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function playAllSentences() {
+            isPlayingAll = true;
+            let index = 0;
+
+            function playNext() {
+                if (!isPlayingAll || index >= storySentences.length) {
+                    isPlayingAll = false;
+                    return;
+                }
+                const item = storySentences[index];
+                const cardId = `sentence-card-${index}`;
+                index++;
+                speakText(item.en, cardId, () => {
+                    if (isPlayingAll) {
+                        setTimeout(playNext, 500);
+                    }
+                });
+            }
+            playNext();
+        }
+
+        function stopSpeech() {
+            isPlayingAll = false;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.querySelectorAll('.sentence-inline').forEach(el => el.classList.remove('sentence-active'));
+        }
+
+        // -------------------- RENDER STORY & VOCAB --------------------
+        function renderStory() {
+            const container = document.getElementById('story-sentences-container');
+            let html = '<p class="indent-8 mb-4">';
+            
+            storySentences.forEach((s, idx) => {
+                const escapedEn = s.en.replace(/'/g, "\\'");
+                html += `<span id="sentence-card-${idx}" class="sentence-inline">${s.enHtml}<button type="button" onclick="speakText('${escapedEn}', 'sentence-card-${idx}')" class="inline-flex items-center justify-center w-6 h-6 ml-1 mr-1.5 rounded-full bg-purple-600 hover:bg-amber-500 text-white text-[11px] shadow-sm transition transform hover:scale-110 align-middle" title="กดฟังประโยคที่ ${idx + 1}"><i class="fas fa-volume-up"></i></button></span>`;
+                
+                if (s.paragraphBreak && idx < storySentences.length - 1) {
+                    html += '</p><p class="indent-8 mb-4">';
+                }
+            });
+            
+            html += '</p>';
+            container.innerHTML = html;
+        }
+
+        function renderTeacherTranslations() {
+            const listEl = document.getElementById('teacher-translation-list');
+            if (!listEl) return;
+            listEl.innerHTML = storySentences.map((s, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold text-purple-700">ประโยคที่ ${idx + 1} • [${s.tag}]</span>
+                        <button onclick="speakText('${s.en.replace(/'/g, "\\'")}')" class="text-xs font-bold text-amber-700 hover:underline">
+                            <i class="fas fa-volume-up"></i> ฟังเสียงอ่าน
+                        </button>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800">${s.en}</p>
+                    <p class="text-sm text-emerald-800 bg-emerald-50/80 px-3 py-2 rounded-xl border border-emerald-100">
+                        <strong>คำแปล:</strong> ${s.th}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function renderVocab() {
+            const grid = document.getElementById('vocab-grid');
+            grid.innerHTML = vocabList.map((v) => `
+                <div class="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-purple-800">${v.word}</h3>
+                                <span class="text-xs font-mono text-slate-500">${v.phonetic}</span>
+                            </div>
+                            <button onclick="speakText('${v.word}')" class="bg-purple-100 hover:bg-purple-600 text-purple-700 hover:text-white font-bold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                                <i class="fas fa-volume-up"></i> ฟังคำศัพท์
+                            </button>
+                        </div>
+                        <p class="text-base font-bold text-slate-800 mt-2">ความหมาย: <span class="text-amber-700">${v.meaningTh}</span></p>
+                        <span class="inline-block mt-1 text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">${v.clueType}</span>
+                        
+                        <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+                            <div class="bg-emerald-50 border border-emerald-100 p-2.5 rounded-xl">
+                                <span class="font-extrabold text-emerald-700 block">Synonym (คำพ้อง):</span>
+                                <span class="text-slate-700 font-medium">${v.synonym}</span>
+                            </div>
+                            <div class="bg-rose-50 border border-rose-100 p-2.5 rounded-xl">
+                                <span class="font-extrabold text-rose-700 block">Antonym (คำตรงข้าม):</span>
+                                <span class="text-slate-700 font-medium">${v.antonym}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-xs">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-extrabold text-amber-900">ประโยคตัวอย่างจากเรื่องอิเหนา:</span>
+                            <button onclick="speakText('${v.example.replace(/'/g, "\\'")}')" class="text-amber-700 hover:underline font-bold">
+                                <i class="fas fa-play-circle"></i> ฟังประโยค
+                            </button>
+                        </div>
+                        <p class="italic text-slate-700 leading-relaxed">"${v.example}"</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -------------------- PRE-LEARNING GAME LOGIC --------------------
+        let currentStudent = null;
+        let currentQIndex = 0;
+        let currentScore = 0;
+        let answeredCurrent = false;
+
+        function startGame() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value;
+            const noInput = document.getElementById('student-no').value.trim();
+            const errBox = document.getElementById('reg-error');
+
+            if (!nameInput || !noInput) {
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+
+            currentStudent = {
+                name: nameInput,
+                studentClass: classInput,
+                studentNo: parseInt(noInput, 10)
+            };
+            currentQIndex = 0;
+            currentScore = 0;
+
+            document.getElementById('game-register').classList.add('hidden');
+            document.getElementById('game-result').classList.add('hidden');
+            document.getElementById('game-play').classList.remove('hidden');
+
+            document.getElementById('player-badge').textContent = `${currentStudent.name} (${currentStudent.studentClass} เลขที่ ${currentStudent.studentNo})`;
+            document.getElementById('live-score').textContent = '0';
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answeredCurrent = false;
+            const q = quizQuestions[currentQIndex];
+            document.getElementById('q-current').textContent = currentQIndex + 1;
+            document.getElementById('game-progress').style.width = `${((currentQIndex + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('q-skill-tag').textContent = q.skill;
+            document.getElementById('q-text').textContent = q.question;
+            
+            const feedbackEl = document.getElementById('q-feedback');
+            feedbackEl.classList.add('hidden');
+
+            const optionsEl = document.getElementById('q-options');
+            optionsEl.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" id="opt-btn-${idx}"
+                    class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-purple-500 hover:bg-purple-50 font-semibold text-slate-800 transition flex items-center justify-between">
+                    <span>${opt}</span>
+                    <i class="fas fa-chevron-right text-slate-300"></i>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = quizQuestions[currentQIndex];
+            const isCorrect = selectedIndex === q.answer;
+            const feedbackEl = document.getElementById('q-feedback');
+
+            // Style buttons
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                }
+            });
+
+            if (isCorrect) {
+                currentScore++;
+                document.getElementById('live-score').textContent = currentScore;
+                feedbackEl.className = "p-4 rounded-2xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-200";
+                feedbackEl.innerHTML = `<i class="fas fa-check-circle text-emerald-600 mr-1"></i> <strong>ถูกต้อง!</strong> ${q.explanation}`;
+            } else {
+                feedbackEl.className = "p-4 rounded-2xl text-sm font-medium bg-rose-100 text-rose-900 border border-rose-200";
+                feedbackEl.innerHTML = `<i class="fas fa-times-circle text-rose-600 mr-1"></i> <strong>ยังไม่ถูกต้อง!</strong> ${q.explanation}`;
+            }
+            feedbackEl.classList.remove('hidden');
+
+            // Move to next question after brief pause
+            setTimeout(() => {
+                currentQIndex++;
+                if (currentQIndex < quizQuestions.length) {
+                    loadQuestion();
+                } else {
+                    finishGame();
+                }
+            }, 1800);
+        }
+
+        function finishGame() {
+            document.getElementById('game-play').classList.add('hidden');
+            document.getElementById('game-result').classList.remove('hidden');
+
+            document.getElementById('result-student-info').textContent = 
+                `ผู้เข้าแข่งขัน: ${currentStudent.name} • ชั้น ${currentStudent.studentClass} • เลขที่ ${currentStudent.studentNo}`;
+            document.getElementById('final-score').textContent = currentScore;
+
+            let msg = "";
+            if (currentScore >= 8) msg = "ยอดเยี่ยมมาก! คุณมีทักษะการอ่านเชิงวิจารณ์ระดับดีเยี่ยม";
+            else if (currentScore >= 5) msg = "ทำได้ดีมาก! ไปทบทวนเนื้อเรื่องอิเหนาเพิ่มเติมเพื่อเก็บเต็มกันเลย";
+            else msg = "เริ่มต้นได้ดี! ลองกดฟังเสียงอ่านและศึกษากุญแจคำศัพท์ในบทเรียนนะคะ";
+            document.getElementById('result-message').textContent = msg;
+
+            // Save to Real-Time Cloud Leaderboard
+            if (window.saveScoreToCloud) {
+                window.saveScoreToCloud({
+                    name: currentStudent.name,
+                    studentClass: currentStudent.studentClass,
+                    studentNo: currentStudent.studentNo,
+                    score: currentScore
+                });
+            }
+        }
+
+        function resetGame() {
+            document.getElementById('game-result').classList.add('hidden');
+            document.getElementById('game-register').classList.remove('hidden');
+        }
+
+        // -------------------- LIVE LEADERBOARD & TEACHER DASHBOARD --------------------
+        function renderLiveLeaderboard() {
+            const listEl = document.getElementById('live-leaderboard-list');
+            const scores = window.getAllScores ? window.getAllScores() : [];
+
+            if (scores.length === 0) {
+                listEl.innerHTML = `<div class="text-center text-slate-400 py-8 text-sm">ยังไม่มีผู้ส่งคะแนน เป็นคนแรกที่คว้าอันดับ 1 เลย!</div>`;
+                return;
+            }
+
+            // Sort by highest score, then earliest submission
+            const sorted = [...scores].sort((a, b) => b.score - a.score || (a.createdAt || 0) - (b.createdAt || 0));
+
+            listEl.innerHTML = sorted.slice(0, 15).map((item, idx) => {
+                let rankBadge = `<span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center">${idx + 1}</span>`;
+                if (idx === 0) rankBadge = `<span class="w-7 h-7 rounded-full bg-amber-400 text-slate-900 font-black text-xs flex items-center justify-center shadow">1</span>`;
+                if (idx === 1) rankBadge = `<span class="w-7 h-7 rounded-full bg-slate-300 text-slate-800 font-black text-xs flex items-center justify-center">2</span>`;
+                if (idx === 2) rankBadge = `<span class="w-7 h-7 rounded-full bg-orange-300 text-orange-900 font-black text-xs flex items-center justify-center">3</span>`;
+
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${rankBadge}
+                            <div class="truncate">
+                                <p class="font-bold text-slate-800 text-sm truncate">${item.name}</p>
+                                <p class="text-[11px] text-slate-500">${item.studentClass} • เลขที่ ${item.studentNo}</p>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0 text-right">
+                            <span class="font-black text-purple-700 text-base">${item.score}</span><span class="text-xs text-slate-400">/10</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Teacher Modal Controls (PIN: 198020)
+        let teacherUnlocked = false;
+
+        function openTeacherModal() {
+            document.getElementById('teacher-modal').classList.remove('hidden');
+            if (!teacherUnlocked) {
+                document.getElementById('teacher-pin-screen').classList.remove('hidden');
+                document.getElementById('teacher-dashboard-content').classList.add('hidden');
+                document.getElementById('teacher-pin-input').value = '';
+                document.getElementById('pin-error').classList.add('hidden');
+            } else {
+                renderTeacherTable();
+            }
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+        }
+
+        function verifyTeacherPin() {
+            const pin = document.getElementById('teacher-pin-input').value.trim();
+            if (pin === "198020") {
+                teacherUnlocked = true;
+                document.getElementById('teacher-pin-screen').classList.add('hidden');
+                document.getElementById('teacher-dashboard-content').classList.remove('hidden');
+                renderTeacherTable();
+                renderTeacherTranslations();
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        function switchTeacherSubTab(subTab) {
+            const scoresPanel = document.getElementById('teacher-panel-scores');
+            const transPanel = document.getElementById('teacher-panel-translation');
+            const btnScores = document.getElementById('t-tab-scores');
+            const btnTrans = document.getElementById('t-tab-translation');
+
+            if (subTab === 'scores') {
+                scoresPanel.classList.remove('hidden');
+                transPanel.classList.add('hidden');
+                btnScores.className = "px-4 py-2 rounded-xl font-bold text-sm bg-purple-600 text-white shadow";
+                btnTrans.className = "px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200";
+            } else {
+                scoresPanel.classList.add('hidden');
+                transPanel.classList.remove('hidden');
+                btnTrans.className = "px-4 py-2 rounded-xl font-bold text-sm bg-purple-600 text-white shadow";
+                btnScores.className = "px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200";
+                renderTeacherTranslations();
+            }
+        }
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById('teacher-score-tbody');
+            const filterClass = document.getElementById('filter-class').value;
+            const scores = window.getAllScores ? window.getAllScores() : [];
+
+            const filtered = filterClass === "ALL" 
+                ? scores 
+                : scores.filter(s => s.studentClass === filterClass);
+
+            // Sort by class then student number
+            const sorted = [...filtered].sort((a, b) => {
+                if (a.studentClass !== b.studentClass) return a.studentClass.localeCompare(b.studentClass);
+                return a.studentNo - b.studentNo;
+            });
+
+            document.getElementById('total-submissions').textContent = sorted.length;
+
+            if (sorted.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">ยังไม่มีข้อมูลคะแนนในหมวดหมู่นี้</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = sorted.map(s => `
+                <tr class="hover:bg-purple-50/50 transition">
+                    <td class="py-3 px-4 font-bold text-purple-700">${s.studentClass}</td>
+                    <td class="py-3 px-4 font-semibold">${s.studentNo}</td>
+                    <td class="py-3 px-4 font-medium text-slate-800">${s.name}</td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-3 py-1 rounded-full font-extrabold text-xs ${s.score >= 7 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                            ${s.score} / 10
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${s.timestamp || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportCSV() {
+            const scores = window.getAllScores ? window.getAllScores() : [];
+            const filterClass = document.getElementById('filter-class').value;
+            const filtered = filterClass === "ALL" ? scores : scores.filter(s => s.studentClass === filterClass);
+            
+            let csvContent = "\uFEFFห้อง,เลขที่,ชื่อ-นามสกุล,คะแนนเต็ม 10,เวลาที่ส่ง\n";
+            filtered.forEach(s => {
+                csvContent += `"${s.studentClass}",${s.studentNo},"${s.name}",${s.score},"${s.timestamp || ''}"\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `คะแนนก่อนเรียน_อิเหนา_อ30222_${filterClass}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // -------------------- NAVIGATION TABS --------------------
+        function switchTab(tabName) {
+            stopSpeech();
+            ['game', 'story', 'vocab', 'analysis'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('bg-purple-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBtn.classList.add('bg-purple-600', 'text-white', 'shadow-md');
+        }
+
+        // Enter key support for Teacher PIN
+        document.getElementById('teacher-pin-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') verifyTeacherPin();
+        });
+
+        // Initial Render
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStory();
+            renderVocab();
+        });
+    </script>
+</body>
+</html>
